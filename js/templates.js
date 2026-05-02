@@ -14,26 +14,22 @@
     }
 
     function initFilters() {
-        const industryButtons = document.querySelectorAll('.filter-group:first-child .filter-option');
-        const styleButtons = document.querySelectorAll('.filter-group:nth-child(2) .filter-option');
+        const industrySelect = document.getElementById('industry-select');
+        const styleSelect = document.getElementById('style-select');
 
-        industryButtons.forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                industryButtons.forEach(function(b) { b.classList.remove('active'); });
-                this.classList.add('active');
-                currentIndustryFilter = this.dataset.filter;
+        if (industrySelect) {
+            industrySelect.addEventListener('change', function() {
+                currentIndustryFilter = this.value;
                 filterTemplates();
             });
-        });
+        }
 
-        styleButtons.forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                styleButtons.forEach(function(b) { b.classList.remove('active'); });
-                this.classList.add('active');
-                currentStyleFilter = this.dataset.style;
+        if (styleSelect) {
+            styleSelect.addEventListener('change', function() {
+                currentStyleFilter = this.value;
                 filterTemplates();
             });
-        });
+        }
     }
 
     function filterTemplates() {
