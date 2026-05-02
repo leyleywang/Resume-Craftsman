@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简历编辑器 - 简历工匠</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="editor-page">
+    <header class="editor-header">
+        <div class="editor-header-left">
+            <div class="logo">
+                <i class="fas fa-pen-nib"></i>
+                <span>简历工匠</span>
+            </div>
+            <div class="document-title">
+                <input type="text" id="document-title" value="我的简历" placeholder="文档标题">
+            </div>
+            <div class="save-status" id="save-status">
+                <i class="fas fa-check-circle"></i>
+                <span>已保存</span>
+            </div>
+        </div>
+        <div class="editor-header-right">
+            <div class="editor-actions">
+                <button class="btn btn-icon" id="undo-btn" title="撤销">
+                    <i class="fas fa-undo"></i>
+                </button>
+                <button class="btn btn-icon" id="redo-btn" title="重做">
+                    <i class="fas fa-redo"></i>
+                </button>
+                <div class="divider"></div>
+                <button class="btn btn-icon" id="preview-btn" title="预览">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-primary" id="export-pdf-btn">
+                    <i class="fas fa-file-pdf"></i>
+                    导出PDF
+                </button>
+                <button class="btn btn-outline" id="optimize-btn">
+                    <i class="fas fa-magic"></i>
+                    AI优化
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="editor-container">
+        <!-- 左侧工具栏 -->
+        <div class="sidebar-left" id="sidebar-left">
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" data-tab="sections">
+                    <i class="fas fa-list"></i>
+                    <span>模块</span>
+                </button>
+                <button class="sidebar-tab" data-tab="templates">
+                    <i class="fas fa-palette"></i>
+                    <span>模板</span>
+                </button>
+                <button class="sidebar-tab" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>设置</span>
+                </button>
+            </div>
+            <div class="sidebar-content">
+                <!-- 模块内容 -->
+                <div class="tab-content active" id="tab-sections">
+                    <div class="section-list">
+                        <div class="section-item" draggable="true" data-section="basic-info">
+                            <div class="section-item-header">
+                                <i class="fas fa-user section-icon"></i>
+                                <span class="section-name">基本信息</span>
+                                <div class="section-actions">
+                                    <button class="btn-section-action" title="上移">
+                                        <i class="fas fa-chevron-up"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="下移">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="隐藏">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-item" draggable="true" data-section="education">
+                            <div class="section-item-header">
+                                <i class="fas fa-graduation-cap section-icon"></i>
+                                <span class="section-name">教育背景</span>
+                                <div class="section-actions">
+                                    <button class="btn-section-action" title="上移">
+                                        <i class="fas fa-chevron-up"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="下移">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="隐藏">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-item" draggable="true" data-section="experience">
+                            <div class="section-item-header">
+                                <i class="fas fa-briefcase section-icon"></i>
+                                <span class="section-name">工作经验</span>
+                                <div class="section-actions">
+                                    <button class="btn-section-action" title="上移">
+                                        <i class="fas fa-chevron-up"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="下移">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="隐藏">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-item" draggable="true" data-section="skills">
+                            <div class="section-item-header">
+                                <i class="fas fa-tools section-icon"></i>
+                                <span class="section-name">专业技能</span>
+                                <div class="section-actions">
+                                    <button class="btn-section-action" title="上移">
+                                        <i class="fas fa-chevron-up"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="下移">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="隐藏">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-item" draggable="true" data-section="projects">
+                            <div class="section-item-header">
+                                <i class="fas fa-project-diagram section-icon"></i>
+                                <span class="section-name">项目经验</span>
+                                <div class="section-actions">
+                                    <button class="btn-section-action" title="上移">
+                                        <i class="fas fa-chevron-up"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="下移">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="隐藏">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-item" draggable="true" data-section="certificates">
+                            <div class="section-item-header">
+                                <i class="fas fa-certificate section-icon"></i>
+                                <span class="section-name">证书荣誉</span>
+                                <div class="section-actions">
+                                    <button class="btn-section-action" title="上移">
+                                        <i class="fas fa-chevron-up"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="下移">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="隐藏">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-item" draggable="true" data-section="self-evaluation">
+                            <div class="section-item-header">
+                                <i class="fas fa-star section-icon"></i>
+                                <span class="section-name">自我评价</span>
+                                <div class="section-actions">
+                                    <button class="btn-section-action" title="上移">
+                                        <i class="fas fa-chevron-up"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="下移">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <button class="btn-section-action" title="隐藏">
+                                        <i class="fas fa-eye-slash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="add-section">
+                        <button class="btn btn-outline btn-block" id="add-section-btn">
+                            <i class="fas fa-plus"></i>
+                            添加模块
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 模板内容 -->
+                <div class="tab-content" id="tab-templates">
+                    <div class="small-templates-grid">
+                        <div class="small-template-card active" data-template-id="1">
+                            <div class="small-template-preview" style="background: linear-gradient(135deg, #1a365d 0%, #2a4365 100%);">
+                                <div class="small-template-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                            </div>
+                            <span class="small-template-name">现代简约</span>
+                        </div>
+                        <div class="small-template-card" data-template-id="2">
+                            <div class="small-template-preview" style="background: linear-gradient(135deg, #2c5282 0%, #2a4365 100%);">
+                                <div class="small-template-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                            </div>
+                            <span class="small-template-name">专业商务</span>
+                        </div>
+                        <div class="small-template-card" data-template-id="3">
+                            <div class="small-template-preview" style="background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);">
+                                <div class="small-template-icon">
+                                    <i class="fas fa-paint-brush"></i>
+                                </div>
+                            </div>
+                            <span class="small-template-name">创意设计</span>
+                        </div>
+                        <div class="small-template-card" data-template-id="4">
+                            <div class="small-template-preview" style="background: linear-gradient(135deg, #2a4365 0%, #1a365d 100%);">
+                                <div class="small-template-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                            </div>
+                            <span class="small-template-name">技术精英</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 设置内容 -->
+                <div class="tab-content" id="tab-settings">
+                    <div class="setting-group">
+                        <h4 class="setting-title">页面设置</h4>
+                        <div class="setting-item">
+                            <label class="setting-label">纸张大小</label>
+                            <select class="setting-select" id="paper-size">
+                                <option value="A4">A4 (210×297mm)</option>
+                                <option value="Letter">Letter (216×279mm)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">页面边距</label>
+                            <select class="setting-select" id="page-margin">
+                                <option value="normal">正常</option>
+                                <option value="narrow">窄</option>
+                                <option value="wide">宽</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h4 class="setting-title">字体设置</h4>
+                        <div class="setting-item">
+                            <label class="setting-label">中文字体</label>
+                            <select class="setting-select" id="chinese-font">
+                                <option value="Microsoft YaHei">微软雅黑</option>
+                                <option value="SimHei">黑体</option>
+                                <option value="SimSun">宋体</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">英文字体</label>
+                            <select class="setting-select" id="english-font">
+                                <option value="Arial">Arial</option>
+                                <option value="Times New Roman">Times New Roman</option>
+                                <option value="Calibri">Calibri</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h4 class="setting-title">主题颜色</h4>
+                        <div class="color-picker">
+                            <div class="color-option active" style="background-color: #1a365d;" data-color="#1a365d"></div>
+                            <div class="color-option" style="background-color: #2a4365;" data-color="#2a4365"></div>
+                            <div class="color-option" style="background-color: #2c5282;" data-color="#2c5282"></div>
+                            <div class="color-option" style="background-color: #2b6cb0;" data-color="#2b6cb0"></div>
+                            <div class="color-option" style="background-color: #3182ce;" data-color="#3182ce"></div>
+                            <div class="color-option" style="background-color: #2c7a7b;" data-color="#2c7a7b"></div>
+                            <div class="color-option" style="background-color: #2f855a;" data-color="#2f855a"></div>
+                            <div class="color-option" style="background-color: #553c9a;" data-color="#553c9a"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间编辑区域 -->
+        <div class="editor-canvas-container">
+            <div class="editor-toolbar">
+                <div class="toolbar-group">
+                    <button class="toolbar-btn" id="font-bold" title="加粗">
+                        <i class="fas fa-bold"></i>
+                    </button>
+                    <button class="toolbar-btn" id="font-italic" title="斜体">
+                        <i class="fas fa-italic"></i>
+                    </button>
+                    <button class="toolbar-btn" id="font-underline" title="下划线">
+                        <i class="fas fa-underline"></i>
+                    </button>
+                </div>
+                <div class="divider"></div>
+                <div class="toolbar-group">
+                    <select class="toolbar-select" id="font-family">
+                        <option value="Microsoft YaHei">微软雅黑</option>
+                        <option value="SimHei">黑体</option>
+                        <option value="SimSun">宋体</option>
+                    </select>
+                    <select class="toolbar-select" id="font-size">
+                        <option value="10">10px</option>
+                        <option value="11">11px</option>
+                        <option value="12" selected>12px</option>
+                        <option value="14">14px</option>
+                        <option value="16">16px</option>
+                        <option value="18">18px</option>
+                    </select>
+                </div>
+                <div class="divider"></div>
+                <div class="toolbar-group">
+                    <button class="toolbar-btn" id="align-left" title="左对齐">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+                    <button class="toolbar-btn" id="align-center" title="居中">
+                        <i class="fas fa-align-center"></i>
+                    </button>
+                    <button class="toolbar-btn" id="align-right" title="右对齐">
+                        <i class="fas fa-align-right"></i>
+                    </button>
+                </div>
+                <div class="divider"></div>
+                <div class="toolbar-group">
+                    <button class="toolbar-btn" id="bullet-list" title="无序列表">
+                        <i class="fas fa-list-ul"></i>
+                    </button>
+                    <button class="toolbar-btn" id="number-list" title="有序列表">
+                        <i class="fas fa-list-ol"></i>
+                    </button>
+                </div>
+                <div class="divider"></div>
+                <div class="toolbar-group">
+                    <select class="toolbar-select" id="heading-style">
+                        <option value="p">正文</option>
+                        <option value="h1">标题1</option>
+                        <option value="h2">标题2</option>
+                        <option value="h3">标题3</option>
+                    </select>
+                </div>
+            </div>
+            <div class="editor-canvas" id="editor-canvas">
+                <div class="resume-page" id="resume-page">
+                    <!-- 基本信息模块 -->
+                    <div class="resume-section" data-section-id="basic-info">
+                        <div class="section-header">
+                            <h3 class="section-title">基本信息</h3>
+                            <div class="section-edit-actions">
+                                <button class="btn-edit-action" title="编辑">
+                                    <i class="fas fa-pen"></i>
+                                </button>
+                                <button class="btn-edit-action" title="删除">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="basic-info-layout">
+                                <div class="avatar-section">
+                                    <div class="avatar-placeholder" id="avatar-placeholder">
+                                        <i class="fas fa-user-circle"></i>
+                                        <span>点击上传照片</span>
+                                    </div>
+                                    <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                                </div>
+                                <div class="info-section">
+                                    <div class="info-row">
+                                        <div class="info-item">
+                                            <label>姓名</label>
+                                            <input type="text" class="info-input" placeholder="请输入姓名" value="张三">
+                                        </div>
+                                        <div class="info-item">
+                                            <label>性别</label>
+                                            <select class="info-select">
+                                                <option>男</option>
+                                                <option>女</option>
+                                            </select>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>出生年月</label>
+                                            <input type="text" class="info-input" placeholder="例如：1995-05">
+                                        </div>
+                                    </div>
+                                    <div class="info-row">
+                                        <div class="info-item">
+                                            <label>联系电话</label>
+                                            <input type="text" class="info-input" placeholder="请输入联系电话" value="138-8888-8888">
+                                        </div>
+                                        <div class="info-item">
+                                            <label>电子邮箱</label>
+                                            <input type="email" class="info-input" placeholder="请输入电子邮箱" value="zhangsan@email.com">
+                                        </div>
+                                        <div class="info-item">
+                                            <label>现居地址</label>
+                                            <input type="text" class="info-input" placeholder="请输入现居地址">
+                                        </div>
+                                    </div>
+                                    <div class="info-row">
+                                        <div class="info-item">
+                                            <label>求职意向</label>
+                                            <input type="text" class="info-input" placeholder="请输入求职意向" value="高级前端工程师">
+                                        </div>
+                                        <div class="info-item">
+                                            <label>期望薪资</label>
+                                            <input type="text" class="info-input" placeholder="例如：25k-35k">
+                                        </div>
+                                        <div class="info-item">
+                                            <label>工作年限</label>
+                                            <select class="info-select">
+                                                <option>请选择</option>
+                                                <option>应届毕业生</option>
+                                                <option>1-3年</option>
+                                                <option>3-5年</option>
+                                                <option>5-10年</option>
+                                                <option>10年以上</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 教育背景模块 -->
+                    <div class="resume-section" data-section-id="education">
+                        <div class="section-header">
+                            <h3 class="section-title">教育背景</h3>
+                            <div class="section-edit-actions">
+                                <button class="btn-edit-action" title="添加">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="education-item" draggable="true">
+                                <div class="item-header">
+                                    <div class="item-drag-handle">
+                                        <i class="fas fa-grip-vertical"></i>
+                                    </div>
+                                    <div class="item-main-info">
+                                        <h4 class="item-title">北京大学</h4>
+                                        <p class="item-subtitle">计算机科学与技术 | 本科</p>
+                                    </div>
+                                    <div class="item-date">
+                                        <span>2016-09 ~ 2020-06</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="btn-item-action" title="编辑">
+                                            <i class="fas fa-pen"></i>
+                                        </button>
+                                        <button class="btn-item-action" title="删除">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="item-content">
+                                    <p>GPA: 3.8/4.0 | 专业排名: 前10%</p>
+                                    <p>主修课程: 数据结构、算法设计、操作系统、计算机网络、数据库原理等</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 工作经验模块 -->
+                    <div class="resume-section" data-section-id="experience">
+                        <div class="section-header">
+                            <h3 class="section-title">工作经验</h3>
+                            <div class="section-edit-actions">
+                                <button class="btn-edit-action" title="添加">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="experience-item" draggable="true">
+                                <div class="item-header">
+                                    <div class="item-drag-handle">
+                                        <i class="fas fa-grip-vertical"></i>
+                                    </div>
+                                    <div class="item-main-info">
+                                        <h4 class="item-title">阿里巴巴集团</h4>
+                                        <p class="item-subtitle">前端工程师</p>
+                                    </div>
+                                    <div class="item-date">
+                                        <span>2020-07 ~ 至今</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="btn-item-action" title="编辑">
+                                            <i class="fas fa-pen"></i>
+                                        </button>
+                                        <button class="btn-item-action" title="删除">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="item-content">
+                                    <ul class="item-bullets">
+                                        <li>负责公司核心产品的前端开发和维护，包括PC端和移动端</li>
+                                        <li>使用React/Vue等框架开发高性能单页面应用，优化用户体验</li>
+                                        <li>参与前端技术选型和架构设计，推动团队技术栈升级</li>
+                                        <li>与产品经理、设计师和后端开发密切合作，确保项目按时交付</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 专业技能模块 -->
+                    <div class="resume-section" data-section-id="skills">
+                        <div class="section-header">
+                            <h3 class="section-title">专业技能</h3>
+                            <div class="section-edit-actions">
+                                <button class="btn-edit-action" title="添加">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="skills-container">
+                                <div class="skill-category">
+                                    <h4>前端开发</h4>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">JavaScript</span>
+                                        <span class="skill-tag">TypeScript</span>
+                                        <span class="skill-tag">React</span>
+                                        <span class="skill-tag">Vue.js</span>
+                                        <span class="skill-tag">HTML5</span>
+                                        <span class="skill-tag">CSS3</span>
+                                        <span class="skill-tag">SASS/LESS</span>
+                                        <span class="skill-tag">Webpack</span>
+                                        <span class="skill-tag">Vite</span>
+                                    </div>
+                                </div>
+                                <div class="skill-category">
+                                    <h4>后端开发</h4>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Node.js</span>
+                                        <span class="skill-tag">Express</span>
+                                        <span class="skill-tag">MySQL</span>
+                                        <span class="skill-tag">MongoDB</span>
+                                        <span class="skill-tag">Redis</span>
+                                    </div>
+                                </div>
+                                <div class="skill-category">
+                                    <h4>工具与其他</h4>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Git</span>
+                                        <span class="skill-tag">Docker</span>
+                                        <span class="skill-tag">Linux</span>
+                                        <span class="skill-tag">RESTful API</span>
+                                        <span class="skill-tag">敏捷开发</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 项目经验模块 -->
+                    <div class="resume-section" data-section-id="projects">
+                        <div class="section-header">
+                            <h3 class="section-title">项目经验</h3>
+                            <div class="section-edit-actions">
+                                <button class="btn-edit-action" title="添加">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="project-item" draggable="true">
+                                <div class="item-header">
+                                    <div class="item-drag-handle">
+                                        <i class="fas fa-grip-vertical"></i>
+                                    </div>
+                                    <div class="item-main-info">
+                                        <h4 class="item-title">电商平台前端重构</h4>
+                                        <p class="item-subtitle">前端负责人</p>
+                                    </div>
+                                    <div class="item-date">
+                                        <span>2022-03 ~ 2022-08</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="btn-item-action" title="编辑">
+                                            <i class="fas fa-pen"></i>
+                                        </button>
+                                        <button class="btn-item-action" title="删除">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="item-content">
+                                    <p><strong>技术栈：</strong>React + TypeScript + Redux + Ant Design + Webpack</p>
+                                    <ul class="item-bullets">
+                                        <li>主导电商平台前端技术重构，将原有jQuery项目迁移到React技术栈</li>
+                                        <li>设计并实现组件库，提高代码复用率，开发效率提升50%</li>
+                                        <li>优化页面性能，首屏加载时间从3.5s降至1.2s，用户体验显著提升</li>
+                                        <li>制定前端开发规范和代码审查流程，提升团队代码质量</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 自我评价模块 -->
+                    <div class="resume-section" data-section-id="self-evaluation">
+                        <div class="section-header">
+                            <h3 class="section-title">自我评价</h3>
+                            <div class="section-edit-actions">
+                                <button class="btn-edit-action" title="编辑">
+                                    <i class="fas fa-pen"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <p class="self-evaluation-text">
+                                4年前端开发经验，精通JavaScript/TypeScript，熟练使用React、Vue等主流前端框架。
+                                具备良好的代码设计能力和架构思维，注重代码质量和用户体验。
+                                善于团队协作，能够快速学习新技术并应用于实际项目中。
+                                对前端性能优化、工程化有深入理解和实践经验。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧属性面板 -->
+        <div class="sidebar-right" id="sidebar-right">
+            <div class="sidebar-right-header">
+                <h4>属性面板</h4>
+                <button class="btn-toggle-right" id="toggle-right-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="sidebar-right-content">
+                <div class="property-group">
+                    <h5 class="property-title">选中元素样式</h5>
+                    <div class="property-item">
+                        <label class="property-label">字体大小</label>
+                        <div class="property-value">
+                            <input type="number" class="property-input" value="14" min="8" max="72">
+                            <span class="property-unit">px</span>
+                        </div>
+                    </div>
+                    <div class="property-item">
+                        <label class="property-label">字体粗细</label>
+                        <select class="property-select">
+                            <option value="normal">正常</option>
+                            <option value="bold">加粗</option>
+                            <option value="lighter">细体</option>
+                        </select>
+                    </div>
+                    <div class="property-item">
+                        <label class="property-label">字体颜色</label>
+                        <div class="color-picker-small">
+                            <div class="color-swatch" style="background-color: #000000;"></div>
+                            <input type="color" value="#000000" class="color-input">
+                        </div>
+                    </div>
+                </div>
+                <div class="property-group">
+                    <h5 class="property-title">间距设置</h5>
+                    <div class="property-item">
+                        <label class="property-label">上边距</label>
+                        <div class="property-value">
+                            <input type="number" class="property-input" value="0" min="0" max="200">
+                            <span class="property-unit">px</span>
+                        </div>
+                    </div>
+                    <div class="property-item">
+                        <label class="property-label">下边距</label>
+                        <div class="property-value">
+                            <input type="number" class="property-input" value="0" min="0" max="200">
+                            <span class="property-unit">px</span>
+                        </div>
+                    </div>
+                    <div class="property-item">
+                        <label class="property-label">左边距</label>
+                        <div class="property-value">
+                            <input type="number" class="property-input" value="0" min="0" max="200">
+                            <span class="property-unit">px</span>
+                        </div>
+                    </div>
+                    <div class="property-item">
+                        <label class="property-label">右边距</label>
+                        <div class="property-value">
+                            <input type="number" class="property-input" value="0" min="0" max="200">
+                            <span class="property-unit">px</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="property-group">
+                    <h5 class="property-title">对齐方式</h5>
+                    <div class="alignment-buttons">
+                        <button class="alignment-btn active" title="左对齐">
+                            <i class="fas fa-align-left"></i>
+                        </button>
+                        <button class="alignment-btn" title="居中对齐">
+                            <i class="fas fa-align-center"></i>
+                        </button>
+                        <button class="alignment-btn" title="右对齐">
+                            <i class="fas fa-align-right"></i>
+                        </button>
+                        <button class="alignment-btn" title="两端对齐">
+                            <i class="fas fa-align-justify"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 预览模态框 -->
+    <div class="modal" id="preview-modal">
+        <div class="modal-content modal-xl">
+            <div class="modal-header">
+                <h3>简历预览</h3>
+                <button class="modal-close" id="close-preview-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-container" id="preview-container">
+                    <!-- 预览内容将通过JS复制 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="close-preview-modal-btn">关闭</button>
+                <button class="btn btn-primary" id="print-preview-btn">
+                    <i class="fas fa-print"></i>
+                    打印/导出
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI优化模态框 -->
+    <div class="modal" id="ai-optimize-modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>AI简历优化</h3>
+                <button class="modal-close" id="close-ai-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-optimize-content">
+                    <div class="ai-step">
+                        <div class="ai-step-number">1</div>
+                        <div class="ai-step-content">
+                            <h4>选择优化内容</h4>
+                            <p>请选择需要AI优化的简历部分</p>
+                            <div class="optimize-options">
+                                <label class="optimize-option">
+                                    <input type="checkbox" checked>
+                                    <span>工作经验描述</span>
+                                </label>
+                                <label class="optimize-option">
+                                    <input type="checkbox" checked>
+                                    <span>项目经验描述</span>
+                                </label>
+                                <label class="optimize-option">
+                                    <input type="checkbox" checked>
+                                    <span>自我评价</span>
+                                </label>
+                                <label class="optimize-option">
+                                    <input type="checkbox">
+                                    <span>技能标签优化</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ai-step">
+                        <div class="ai-step-number">2</div>
+                        <div class="ai-step-content">
+                            <h4>目标岗位</h4>
+                            <input type="text" class="target-job-input" placeholder="例如：高级前端工程师、产品经理">
+                            <p class="hint">输入目标岗位，AI将根据岗位要求优化简历内容</p>
+                        </div>
+                    </div>
+                    <div class="ai-step">
+                        <div class="ai-step-number">3</div>
+                        <div class="ai-step-content">
+                            <h4>优化风格</h4>
+                            <div class="style-options">
+                                <label class="style-option active">
+                                    <input type="radio" name="style" value="professional" checked>
+                                    <span>专业商务</span>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="creative">
+                                    <span>创意活力</span>
+                                </label>
+                                <label class="style-option">
+                                    <input type="radio" name="style" value="technical">
+                                    <span>技术导向</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="close-ai-modal-btn">取消</button>
+                <button class="btn btn-primary" id="start-optimize-btn">
+                    <i class="fas fa-magic"></i>
+                    开始优化
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/editor.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
