@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简历优化 - 简历工匠</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-pen-nib"></i>
+                    <span>简历工匠</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="templates.html">模板库</a></li>
+                    <li><a href="editor.html">编辑器</a></li>
+                    <li><a href="optimize.html" class="active">简历优化</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">登录</button>
+                    <button class="btn btn-primary">注册</button>
+                </div>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>简历优化中心</h1>
+            <p>AI智能优化你的简历，提升求职竞争力</p>
+        </div>
+    </section>
+
+    <section class="optimize-options">
+        <div class="container">
+            <div class="optimize-tabs">
+                <button class="optimize-tab active" data-tab="ai-optimize">
+                    <i class="fas fa-magic"></i>
+                    <span>AI润色</span>
+                </button>
+                <button class="optimize-tab" data-tab="ats-check">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>ATS检测</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI润色内容 -->
+    <section class="optimize-content active" id="ai-optimize-content">
+        <div class="container">
+            <div class="optimize-intro">
+                <div class="intro-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <div class="intro-text">
+                    <h2>AI智能简历润色</h2>
+                    <p>利用先进的AI技术，优化你的简历措辞，使其更加专业、有力、符合岗位要求。我们的AI会分析你的简历内容，提供优化建议，帮助你在求职中脱颖而出。</p>
+                </div>
+            </div>
+
+            <div class="optimize-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>上传或输入简历内容</h3>
+                    <p>你可以直接粘贴简历文本，或者上传简历文件（支持.docx、.pdf格式）</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>设置优化参数</h3>
+                    <p>选择目标岗位、行业类型，以及你想要强调的技能和经验</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>获取优化建议</h3>
+                    <p>AI会分析你的简历，提供详细的优化建议和修改后的版本</p>
+                </div>
+            </div>
+
+            <div class="optimize-form-container">
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="resume-input">输入简历内容</label>
+                            <textarea id="resume-input" placeholder="在此粘贴你的简历文本...
+                        
+示例：
+张三 | 高级前端工程师
+138-8888-8888 | zhangsan@email.com
+
+工作经验：
+阿里巴巴集团 | 前端工程师 | 2020-07 ~ 至今
+负责公司核心产品的前端开发和维护，包括PC端和移动端。
+使用React/Vue等框架开发高性能单页面应用，优化用户体验。
+参与前端技术选型和架构设计，推动团队技术栈升级。
+
+教育背景：
+北京大学 | 计算机科学与技术 | 本科 | 2016-09 ~ 2020-06
+GPA: 3.8/4.0 | 专业排名: 前10%
+
+专业技能：
+前端开发: JavaScript, TypeScript, React, Vue.js, HTML5, CSS3
+后端开发: Node.js, Express, MySQL, MongoDB
+工具: Git, Docker, Linux, 敏捷开发"></textarea>
+                            <div class="file-upload-area" id="file-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>拖拽文件到此处或点击上传</p>
+                                <p class="file-types">支持 .docx, .pdf 格式</p>
+                                <input type="file" id="resume-file" accept=".docx,.pdf" style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="target-job">目标岗位 *</label>
+                            <input type="text" id="target-job" placeholder="例如：高级前端工程师、产品经理、运营专员">
+                        </div>
+                        <div class="form-group">
+                            <label for="industry">目标行业</label>
+                            <select id="industry">
+                                <option value="">请选择行业</option>
+                                <option value="it">IT/互联网</option>
+                                <option value="finance">金融</option>
+                                <option value="design">设计</option>
+                                <option value="education">教育</option>
+                                <option value="marketing">市场/营销</option>
+                                <option value="medical">医疗/健康</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience-level">工作年限</label>
+                            <select id="experience-level">
+                                <option value="">请选择工作年限</option>
+                                <option value="entry">应届毕业生</option>
+                                <option value="junior">1-3年</option>
+                                <option value="mid">3-5年</option>
+                                <option value="senior">5-10年</option>
+                                <option value="expert">10年以上</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>优化重点</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <span>语言表达</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <span>技能突出</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" checked>
+                                    <span>成就量化</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox">
+                                    <span>结构优化</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="optimize-style">优化风格</label>
+                            <select id="optimize-style">
+                                <option value="professional">专业商务</option>
+                                <option value="creative">创意活力</option>
+                                <option value="technical">技术导向</option>
+                                <option value="concise">简洁明了</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-outline" id="clear-form-btn">清空内容</button>
+                    <button class="btn btn-primary btn-lg" id="start-optimize-btn">
+                        <i class="fas fa-magic"></i>
+                        开始AI优化
+                    </button>
+                </div>
+            </div>
+
+            <!-- 优化结果区域 -->
+            <div class="optimize-result" id="optimize-result" style="display: none;">
+                <div class="result-header">
+                    <h3>优化结果</h3>
+                    <div class="result-actions">
+                        <button class="btn btn-outline btn-sm" id="copy-result-btn">
+                            <i class="fas fa-copy"></i>
+                            复制优化后内容
+                        </button>
+                        <button class="btn btn-outline btn-sm" id="download-result-btn">
+                            <i class="fas fa-download"></i>
+                            下载结果
+                        </button>
+                    </div>
+                </div>
+                <div class="result-compare">
+                    <div class="compare-col">
+                        <h4>原始内容</h4>
+                        <div class="compare-content original-content" id="original-content">
+                            <!-- 原始内容将通过JS填充 -->
+                        </div>
+                    </div>
+                    <div class="compare-col">
+                        <h4>优化后内容</h4>
+                        <div class="compare-content optimized-content" id="optimized-content">
+                            <!-- 优化后内容将通过JS填充 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="optimize-suggestions">
+                    <h4>优化建议</h4>
+                    <div class="suggestions-list" id="suggestions-list">
+                        <!-- 建议列表将通过JS填充 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ATS检测内容 -->
+    <section class="optimize-content" id="ats-check-content">
+        <div class="container">
+            <div class="optimize-intro">
+                <div class="intro-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="intro-text">
+                    <h2>ATS简历检测报告</h2>
+                    <p>ATS（Applicant Tracking System）是企业广泛使用的招聘管理系统。据统计，超过75%的大公司使用ATS筛选简历。如果你的简历不能通过ATS检测，即使再优秀也可能被埋没。我们的ATS检测工具会分析你的简历，确保它能被招聘系统正确识别和评分。</p>
+                </div>
+            </div>
+
+            <div class="ats-info">
+                <div class="ats-card">
+                    <div class="ats-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <h3>上传简历</h3>
+                    <p>支持.docx、.pdf、.txt格式</p>
+                </div>
+                <div class="ats-card">
+                    <div class="ats-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>智能分析</h3>
+                    <p>模拟ATS系统扫描和解析</p>
+                </div>
+                <div class="ats-card">
+                    <div class="ats-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>详细报告</h3>
+                    <p>获取评分和改进建议</p>
+                </div>
+            </div>
+
+            <div class="ats-check-form">
+                <div class="form-group">
+                    <label>上传简历文件</label>
+                    <div class="file-upload-area large" id="ats-file-upload-area">
+                        <i class="fas fa-file-upload"></i>
+                        <p>拖拽简历文件到此处或点击上传</p>
+                        <p class="file-types">支持 .docx, .pdf, .txt 格式</p>
+                        <input type="file" id="ats-resume-file" accept=".docx,.pdf,.txt" style="display: none;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="ats-target-job">目标岗位（可选）</label>
+                    <input type="text" id="ats-target-job" placeholder="输入目标岗位，我们会分析关键词匹配度">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary btn-lg" id="start-ats-check-btn">
+                        <i class="fas fa-search"></i>
+                        开始ATS检测
+                    </button>
+                </div>
+            </div>
+
+            <!-- ATS检测结果 -->
+            <div class="ats-result" id="ats-result" style="display: none;">
+                <div class="result-header">
+                    <h3>ATS检测报告</h3>
+                    <div class="result-actions">
+                        <button class="btn btn-outline btn-sm" id="download-ats-report-btn">
+                            <i class="fas fa-download"></i>
+                            下载报告
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ats-score-overview">
+                    <div class="score-circle" id="ats-score-circle">
+                        <div class="score-value">85</div>
+                        <div class="score-label">综合评分</div>
+                    </div>
+                    <div class="score-description">
+                        <h4>检测结果良好</h4>
+                        <p>你的简历能够被大多数ATS系统正确识别，但仍有一些可以改进的地方。</p>
+                        <div class="score-levels">
+                            <div class="level-item">
+                                <span class="level-badge good">优秀</span>
+                                <span class="level-range">90-100分</span>
+                            </div>
+                            <div class="level-item">
+                                <span class="level-badge average">良好</span>
+                                <span class="level-range">70-89分</span>
+                            </div>
+                            <div class="level-item">
+                                <span class="level-badge poor">需改进</span>
+                                <span class="level-range">70分以下</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ats-detailed-results">
+                    <div class="result-section">
+                        <div class="section-header">
+                            <h4>文件格式分析</h4>
+                            <div class="section-score">
+                                <span class="score-number">90</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="check-item pass">
+                                <i class="fas fa-check-circle"></i>
+                                <span>文件格式兼容：PDF格式，ATS友好</span>
+                            </div>
+                            <div class="check-item pass">
+                                <i class="fas fa-check-circle"></i>
+                                <span>文件大小适中：1.2MB</span>
+                            </div>
+                            <div class="check-item warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>建议：避免使用过多图片和特殊格式</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <div class="section-header">
+                            <h4>内容结构分析</h4>
+                            <div class="section-score">
+                                <span class="score-number">85</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="check-item pass">
+                                <i class="fas fa-check-circle"></i>
+                                <span>包含基本信息模块</span>
+                            </div>
+                            <div class="check-item pass">
+                                <i class="fas fa-check-circle"></i>
+                                <span>包含工作经验模块</span>
+                            </div>
+                            <div class="check-item pass">
+                                <i class="fas fa-check-circle"></i>
+                                <span>包含教育背景模块</span>
+                            </div>
+                            <div class="check-item warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>建议：添加专业技能模块，突出关键词</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <div class="section-header">
+                            <h4>关键词匹配分析</h4>
+                            <div class="section-score">
+                                <span class="score-number">80</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <h5>检测到的关键词（按重要性排序）</h5>
+                            <div class="keywords-cloud">
+                                <span class="keyword high">JavaScript</span>
+                                <span class="keyword high">React</span>
+                                <span class="keyword medium">Vue.js</span>
+                                <span class="keyword medium">前端开发</span>
+                                <span class="keyword medium">Node.js</span>
+                                <span class="keyword low">Git</span>
+                                <span class="keyword low">Docker</span>
+                                <span class="keyword low">敏捷开发</span>
+                            </div>
+                            <h5>建议添加的关键词</h5>
+                            <div class="suggested-keywords">
+                                <span class="suggested-keyword">TypeScript</span>
+                                <span class="suggested-keyword">Webpack</span>
+                                <span class="suggested-keyword">性能优化</span>
+                                <span class="suggested-keyword">响应式设计</span>
+                                <span class="suggested-keyword">RESTful API</span>
+                                <span class="suggested-keyword">单页应用</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <div class="section-header">
+                            <h4>排版与格式分析</h4>
+                            <div class="section-score">
+                                <span class="score-number">88</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="check-item pass">
+                                <i class="fas fa-check-circle"></i>
+                                <span>使用标准字体</span>
+                            </div>
+                            <div class="check-item pass">
+                                <i class="fas fa-check-circle"></i>
+                                <span>段落结构清晰</span>
+                            </div>
+                            <div class="check-item warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>建议：避免使用表格、文本框等复杂布局</span>
+                            </div>
+                            <div class="check-item pass">
+                                <i class="fas fa-check-circle"></i>
+                                <span>日期格式统一</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="improvement-suggestions">
+                    <h4>改进建议</h4>
+                    <div class="suggestions-list">
+                        <div class="suggestion-item">
+                            <div class="suggestion-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="suggestion-content">
+                                <h5>添加专业技能模块</h5>
+                                <p>建议在简历中添加专门的"专业技能"模块，列出与目标岗位相关的技术关键词。这将显著提高ATS系统的关键词匹配度。</p>
+                            </div>
+                        </div>
+                        <div class="suggestion-item">
+                            <div class="suggestion-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="suggestion-content">
+                                <h5>增加技术关键词</h5>
+                                <p>根据目标岗位要求，在工作经验和项目经验中更多地使用行业标准术语。例如：TypeScript、Webpack、性能优化、响应式设计等。</p>
+                            </div>
+                        </div>
+                        <div class="suggestion-item">
+                            <div class="suggestion-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="suggestion-content">
+                                <h5>量化工作成果</h5>
+                                <p>在描述工作经验时，尽量使用具体的数字和百分比来量化你的成就。例如："将页面加载时间缩短30%"、"带领5人团队完成项目"等。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="optimize-features">
+        <div class="container">
+            <h2 class="section-title">为什么选择我们的简历优化服务</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>智能AI算法</h3>
+                    <p>基于先进的自然语言处理技术，分析成千上万的成功简历，提供专业的优化建议。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>行业特定优化</h3>
+                    <p>针对不同行业（IT、金融、设计等）提供定制化的优化建议，突出行业关键技能。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>ATS兼容检测</h3>
+                    <p>确保你的简历能够被主流招聘系统正确识别和解析，提高通过率。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>快速高效</h3>
+                    <p>只需几分钟即可完成简历优化，节省你宝贵的时间和精力。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>安全保密</h3>
+                    <p>你的简历数据经过加密处理，严格保护个人隐私，不会被第三方获取。</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>持续更新</h3>
+                    <p>我们的AI模型持续学习最新的招聘趋势，确保优化建议始终符合市场需求。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-pen-nib"></i>
+                    <span>简历工匠</span>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>产品</h4>
+                        <ul>
+                            <li><a href="templates.html">模板库</a></li>
+                            <li><a href="editor.html">简历编辑器</a></li>
+                            <li><a href="optimize.html">简历优化</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>支持</h4>
+                        <ul>
+                            <li><a href="#">帮助中心</a></li>
+                            <li><a href="#">常见问题</a></li>
+                            <li><a href="#">联系我们</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>法律</h4>
+                        <ul>
+                            <li><a href="#">隐私政策</a></li>
+                            <li><a href="#">服务条款</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <h4>关注我们</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-zhihu"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 简历工匠. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/optimize.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
