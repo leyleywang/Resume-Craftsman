@@ -14,8 +14,8 @@
     }
 
     function initFilters() {
-        const industryButtons = document.querySelectorAll('.filter-section:first-child .filter-option');
-        const styleButtons = document.querySelectorAll('.filter-section:nth-child(2) .filter-option');
+        const industryButtons = document.querySelectorAll('.filter-group:first-child .filter-option');
+        const styleButtons = document.querySelectorAll('.filter-group:nth-child(2) .filter-option');
 
         industryButtons.forEach(function(btn) {
             btn.addEventListener('click', function() {
@@ -30,7 +30,7 @@
             btn.addEventListener('click', function() {
                 styleButtons.forEach(function(b) { b.classList.remove('active'); });
                 this.classList.add('active');
-                currentStyleFilter = this.dataset.filter;
+                currentStyleFilter = this.dataset.style;
                 filterTemplates();
             });
         });

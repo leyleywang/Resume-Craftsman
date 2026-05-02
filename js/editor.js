@@ -940,15 +940,17 @@
         const sectionId = sectionItem.dataset.section;
         const resumeSection = document.querySelector('[data-section-id="' + sectionId + '"]');
         
-        if (resumeSection.classList.toggle('hidden');
-        sectionItem.classList.toggle('hidden-section');
+        if (resumeSection) {
+            resumeSection.classList.toggle('hidden');
+            sectionItem.classList.toggle('hidden-section');
 
-        const icon = sectionItem.querySelector('.fa-eye-slash, .fa-eye');
-        if (icon) {
-            if (resumeSection.classList.contains('hidden')) {
-                icon.className = 'fas fa-eye';
-            } else {
-                icon.className = 'fas fa-eye-slash';
+            const icon = sectionItem.querySelector('.fa-eye-slash, .fa-eye');
+            if (icon) {
+                if (resumeSection.classList.contains('hidden')) {
+                    icon.className = 'fas fa-eye';
+                } else {
+                    icon.className = 'fas fa-eye-slash';
+                }
             }
         }
 

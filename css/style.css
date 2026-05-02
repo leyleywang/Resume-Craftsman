@@ -2975,3 +2975,245 @@ section {
 .section-item.hidden-section .section-name {
     text-decoration: line-through;
 }
+
+/* ========================================
+   优化后的筛选栏样式
+   ======================================== */
+.filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.filter-label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-gray-700);
+    white-space: nowrap;
+}
+
+.filter-options-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.filter-options-inline .filter-option {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    border-radius: var(--border-radius-full);
+    border: 1px solid var(--color-gray-300);
+    background-color: var(--color-white);
+    color: var(--color-gray-600);
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.filter-options-inline .filter-option:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.filter-options-inline .filter-option.active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+@media (max-width: 1024px) {
+    .filters-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+    
+    .filter-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+    
+    .filter-label {
+        margin-bottom: var(--spacing-xs);
+    }
+}
+
+/* ========================================
+   编辑器页面导航栏
+   ======================================== */
+.editor-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.editor-nav-link {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-600);
+    transition: color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.editor-nav-link:hover {
+    color: var(--color-primary);
+}
+
+.editor-nav-link i {
+    font-size: var(--font-size-sm);
+}
+
+/* ========================================
+   编辑器页面滚动修复
+   ======================================== */
+.editor-page {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-container {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.editor-canvas-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.editor-canvas {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-xl);
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+}
+
+/* ========================================
+   编辑器Header改进
+   ======================================== */
+.editor-header {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--spacing-lg);
+    z-index: var(--z-sticky);
+    flex-shrink: 0;
+}
+
+.editor-header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-shrink: 0;
+}
+
+.editor-header-left .logo {
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+    margin-right: var(--spacing-md);
+}
+
+.editor-header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-shrink: 0;
+}
+
+.editor-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-wrap: nowrap;
+}
+
+.editor-actions .btn {
+    flex-shrink: 0;
+}
+
+.divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--color-gray-300);
+    margin: 0 var(--spacing-md);
+    flex-shrink: 0;
+}
+
+.document-title {
+    flex-shrink: 0;
+}
+
+.save-status {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+    color: var(--color-success);
+    flex-shrink: 0;
+}
+
+@media (max-width: 1200px) {
+    .editor-nav {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .editor-header {
+        padding: 0 var(--spacing-sm);
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 60px;
+    }
+    
+    .editor-header-left {
+        gap: var(--spacing-sm);
+        flex-wrap: wrap;
+    }
+    
+    .editor-header-right {
+        width: 100%;
+        margin-top: var(--spacing-sm);
+        padding-top: var(--spacing-sm);
+        border-top: 1px solid var(--color-gray-200);
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .editor-actions {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: var(--spacing-xs);
+    }
+    
+    .editor-container {
+        margin-top: 0;
+        height: calc(100vh - 120px);
+    }
+}
